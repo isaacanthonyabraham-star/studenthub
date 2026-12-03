@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage and track your academic assignments with StudentHub.">
+
+  <title>Assignments — StudentHub</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+      <div class="brand-icon">S</div>
+      <span>StudentHub</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="index.html">Dashboard</a>
+      <a href="courses.html">Courses</a>
+      <a href="timetable.html">Timetable</a>
+      <a href="assignments.html" class="active">Assignments</a>
+      <a href="resources.html">Resources</a>
+      <a href="settings.html">Settings</a>
+    </nav>
+
+    <div class="profile">
+      <div class="avatar" id="sidebarAvatar">ST</div>
+
+      <div class="profile-info">
+        <strong id="sidebarName">Student</strong>
+        <small id="sidebarEmail">student@email.com</small>
+      </div>
+
+      <button id="logoutButton" type="button" title="Log out">↗</button>
+    </div>
+
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+
+      <button id="menuButton" class="menu-button" type="button" aria-label="Toggle menu">
+        ☰
+      </button>
+
+      <div>
+        <h2>Assignments</h2>
+        <p>Organise your academic workload.</p>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="themeToggle" type="button" aria-label="Toggle theme">◐</button>
+        <div class="avatar small" id="topAvatar">ST</div>
+      </div>
+
+    </header>
+
+    <!-- PAGE CONTENT -->
+    <section class="page-content">
+
+      <div class="page-heading">
+        <div>
+          <h1>My Assignments</h1>
+          <p>Keep track of deadlines and stay on top of your work.</p>
+        </div>
+
+        <button class="primary-button" id="addAssignmentButton" type="button">
+          + Add Assignment
+        </button>
+      </div>
+
+      <!-- STATISTICS -->
+      <div class="stats-grid">
+
+        <article class="stat-card">
+          <span>Total Assignments</span>
+          <h2 id="totalAssignments">0</h2>
+          <small>All your assignments</small>
+        </article>
+
+        <article class="stat-card">
+          <span>Pending</span>
+          <h2 id="pendingAssignments">0</h2>
+          <small>Still to be completed</small>
+        </article>
+
+        <article class="stat-card">
+          <span>Completed</span>
+          <h2 id="completedAssignments">0</h2>
+          <small>Successfully completed</small>
+        </article>
+
+        <article class="stat-card">
+          <span>Overdue</span>
+          <h2 id="overdueAssignments">0</h2>
+          <small>Past their deadlines</small>
+        </article>
+
+      </div>
+
+      <!-- ASSIGNMENT CONTROLS -->
+      <section class="panel">
+
+        <div class="section-heading">
+          <div>
+            <h2>Assignment Overview</h2>
+            <p>View and manage all your academic tasks.</p>
+          </div>
+        </div>
+
+        <div class="assignment-controls">
+
+          <input
+            type="search"
+            id="assignmentSearch"
+            placeholder="Search assignments..."
+            aria-label="Search assignments"
+          >
+
+          <select id="assignmentFilter" aria-label="Filter assignments">
+            <option value="all">All Assignments</option>
+            <option value="pending">Pending</option>
+            <option value="completed">Completed</option>
+            <option value="overdue">Overdue</option>
+          </select>
+
+          <select id="assignmentSort" aria-label="Sort assignments">
+            <option value="date">Sort by Due Date</option>
+            <option value="priority">Sort by Priority</option>
+            <option value="newest">Recently Added</option>
+          </select>
+
+        </div>
+
+        <!-- ASSIGNMENT LIST -->
+        <div id="assignmentList" class="assignment-list">
+
+          <div class="empty-state">
+            <div class="empty-state-icon">📝</div>
+            <h3>No assignments yet</h3>
+            <p>Your assignments will appear here when you add them.</p>
+          </div>
+
+        </div>
+
+      </section>
+
+    </section>
+
+  </main>
+
+</div>
+
+</body>
+</html>

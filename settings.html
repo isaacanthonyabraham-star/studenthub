@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage your StudentHub account and preferences.">
+
+  <title>Settings — StudentHub</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <div class="app-shell" id="appShell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+      <a class="brand" href="index.html">
+        <span class="brand-mark">S</span>
+        <span>student<span class="brand-light">hub</span></span>
+      </a>
+
+      <p class="nav-label">WORKSPACE</p>
+
+      <nav class="navigation" aria-label="Main navigation">
+
+        <a class="nav-link" href="index.html">
+          <span>▦</span> Overview
+        </a>
+
+        <a class="nav-link" href="timetable.html">
+          <span>▤</span> Timetable
+        </a>
+
+        <a class="nav-link" href="assignments.html">
+          <span>✓</span> Assignments
+        </a>
+
+        <a class="nav-link" href="courses.html">
+          <span>▣</span> My courses
+        </a>
+
+        <a class="nav-link" href="resources.html">
+          <span>▧</span> Resources
+        </a>
+
+        <a class="nav-link active" href="settings.html">
+          <span>⚙</span> Settings
+        </a>
+
+      </nav>
+
+      <div class="sidebar-bottom">
+
+        <div class="semester-card">
+          <span class="semester-dot"></span>
+          <div>
+            <strong>Current semester</strong>
+            <small id="sidebarSemester">Your semester</small>
+          </div>
+        </div>
+
+        <div class="profile">
+          <div class="avatar" id="sidebarAvatar">ST</div>
+
+          <div>
+            <strong id="sidebarName">Student account</strong>
+            <small id="sidebarEmail">Workspace profile</small>
+          </div>
+
+          <button type="button" id="logoutButton" class="logout-button">
+            Log out
+          </button>
+        </div>
+
+      </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- TOP BAR -->
+      <header class="topbar">
+
+        <button
+          class="menu-button"
+          id="menuButton"
+          type="button"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+
+        <div class="breadcrumb">
+          Workspace <span>/</span> Settings
+        </div>
+
+        <div class="topbar-right">
+
+          <span class="status-pill">
+            <i></i> Account settings
+          </span>
+
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            type="button"
+            aria-label="Switch theme"
+          >
+            ☾
+          </button>
+
+          <div class="avatar small" id="topAvatar">ST</div>
+
+        </div>
+
+      </header>
+
+
+      <!-- PAGE INTRODUCTION -->
+      <section class="welcome">
+
+        <div>
+          <p class="eyebrow">PERSONALISE YOUR SPACE</p>
+          <h1>Settings</h1>
+          <p class="muted">
+            Manage your account, academic information and preferences.
+          </p>
+        </div>
+
+      </section>
+
+
+      <!-- SETTINGS CONTENT -->
+      <section class="panel settings-panel">
+
+
+<!-- PROFILE PICTURE -->
+<div class="settings-group profile-picture-section">
+
+  <p class="eyebrow">YOUR PHOTO</p>
+  <h2>Profile picture</h2>
+
+  <p class="settings-description">
+    Personalise your StudentHub account with a profile picture.
+  </p>
+
+  <div class="profile-picture-controls">
+
+    <div class="profile-picture-preview">
+      <img
+        id="profilePicturePreview"
+        alt="Profile picture preview"
+        hidden
+      >
+
+      <span class="profile-picture-placeholder">Photo</span>
+    </div>
+
+    <div class="profile-picture-actions">
+      <label for="profilePictureInput">Choose a picture</label>
+
+      <input
+        type="file"
+        id="profilePictureInput"
+        accept="image/*"
+      >
+
+      <button
+        type="button"
+        class="remove-picture-button"
+        id="removeProfilePicture"
+      >
+        Remove picture
+      </button>
+
+     <small>JPG, PNG or WebP. Maximum upload size: 5 MB.</small>
+    </div>
+
+  </div>
+
+</div>
+
+
+        <!-- ACCOUNT INFORMATION -->
+        <div class="settings-group">
+
+          <p class="eyebrow">YOUR PROFILE</p>
+          <h2>Account information</h2>
+
+          <p class="settings-description">
+            Update your personal account details.
+          </p>
+
+          <form id="accountSettingsForm" class="settings-form">
+
+            <label for="settingsName">Full name</label>
+            <input
+              id="settingsName"
+              type="text"
+              placeholder="Your full name"
+              required
+            >
+
+            <label for="settingsEmail">Email address</label>
+            <input
+              id="settingsEmail"
+              type="email"
+              placeholder="Your email address"
+              required
+            >
+
+            <button class="primary-button" type="submit">
+              Save account details
+            </button>
+
+          </form>
+
+        </div>
+
+
+        <!-- ACADEMIC INFORMATION -->
+        <div class="settings-group">
+
+          <p class="eyebrow">YOUR EDUCATION</p>
+          <h2>Academic information</h2>
+
+          <p class="settings-description">
+            Keep your academic profile up to date.
+          </p>
+
+          <form id="academicSettingsForm" class="settings-form">
+
+            <label for="settingsUniversity">University / Institution</label>
+            <input
+              id="settingsUniversity"
+              type="text"
+              required
+            >
+
+            <label for="settingsCourse">Course of study</label>
+            <input
+              id="settingsCourse"
+              type="text"
+              required
+            >
+
+            <label for="settingsLevel">Academic level</label>
+            <select id="settingsLevel" required>
+              <option value="100 Level">100 Level</option>
+              <option value="200 Level">200 Level</option>
+              <option value="300 Level">300 Level</option>
+              <option value="400 Level">400 Level</option>
+              <option value="500 Level">500 Level</option>
+            </select>
+
+            <label for="settingsSemester">Current semester</label>
+            <select id="settingsSemester" required>
+              <option value="First Semester">First Semester</option>
+              <option value="Second Semester">Second Semester</option>
+            </select>
+
+            <label for="settingsStart">Semester start date</label>
+            <input id="settingsStart" type="date" required>
+
+            <label for="settingsEnd">Semester end date</label>
+            <input id="settingsEnd" type="date" required>
+
+            <button class="primary-button" type="submit">
+              Save academic details
+            </button>
+
+          </form>
+
+        </div>
+
+
+        <!-- APPEARANCE -->
+        <div class="settings-group">
+
+          <p class="eyebrow">PERSONAL PREFERENCES</p>
+          <h2>Appearance</h2>
+
+          <p class="settings-description">
+            Choose the display theme for your workspace.
+          </p>
+
+          <label for="settingsTheme">Display theme</label>
+
+          <select id="settingsTheme">
+            <option value="light">Light mode</option>
+            <option value="dark">Dark mode</option>
+          </select>
+
+        </div>
+
+
+        <!-- SECURITY -->
+        <div class="settings-group">
+
+          <p class="eyebrow">ACCOUNT PROTECTION</p>
+          <h2>Security</h2>
+
+          <p class="settings-description">
+            Change your account password.
+          </p>
+
+          <form id="passwordSettingsForm" class="settings-form">
+
+            <label for="currentPassword">Current password</label>
+            <input
+              id="currentPassword"
+              type="password"
+              placeholder="Enter current password"
+              required
+            >
+
+            <label for="newPassword">New password</label>
+            <input
+              id="newPassword"
+              type="password"
+              minlength="6"
+              placeholder="At least 6 characters"
+              required
+            >
+
+            <button class="primary-button" type="submit">
+              Update password
+            </button>
+
+          </form>
+
+        </div>
+
+        <p id="settingsMessage" class="settings-message" role="status"></p>
+
+      </section>
+
+
+      <footer>
+        <span>
+          StudentHub <span class="footer-dot">·</span> Built for students
+        </span>
+        <span>Account preferences</span>
+      </footer>
+
+    </main>
+
+  </div>
+
+</body>
+</html>
